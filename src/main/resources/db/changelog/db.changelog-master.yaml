@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: platform/001-create-outbox.sql
+      relativeToChangelogFile: true
+  - include:
+      file: catalog/001-create-catalog.sql
+      relativeToChangelogFile: true
+  - include:
+      file: catalog/002-align-country-code-type.sql
+      relativeToChangelogFile: true

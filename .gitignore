@@ -1,0 +1,57 @@
+# Java / Maven
+target/
+.m2/
+*.class
+*.log
+.mvn/timing.properties
+
+# IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.certs/
+application-local.yml
+application-local.yaml
+application-local.properties
+*.crt
+*.cer
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Private source material / conversation exports
+# Requirements are rewritten into our own docs; original client or supplier
+# files must never enter the public portfolio repository.
+*.pdf
+pasted-text*
+attachments/
+Dockerfile.build.local
+
+# Runtime data
+.data/
+data/
+logs/
+tmp/
+output/
+
+# Test / performance artifacts
+coverage/
+test-results/
+k6-results/
+
+# Generated architecture documentation
+target-generated-docs/

@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/catalog/destinations"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "version": "synthetic-v1",
+      "destinations": [
+        {
+          "id": "supplier-london",
+          "type": "CITY",
+          "name": "London",
+          "countryCode": "GB",
+          "countryName": "United Kingdom"
+        },
+        {
+          "id": "supplier-londonderry",
+          "type": "CITY",
+          "name": "Londonderry",
+          "countryCode": "GB",
+          "countryName": "United Kingdom"
+        },
+        {
+          "id": "supplier-paris",
+          "type": "CITY",
+          "name": "Paris",
+          "countryCode": "FR",
+          "countryName": "France"
+        }
+      ]
+    }
+  }
+}
