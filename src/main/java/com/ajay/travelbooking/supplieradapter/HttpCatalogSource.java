@@ -37,14 +37,23 @@ class HttpCatalogSource implements CatalogSource {
         if (response == null) {
             return null;
         }
-        DestinationType type = response.type() == null
-                ? null
-                : DestinationType.valueOf(response.type().trim().toUpperCase());
+        DestinationType type = parseType(response.type());
         return new SourceDestination(
                 response.id(),
                 type,
                 response.name(),
                 response.countryCode(),
                 response.countryName());
+    }
+
+    private static DestinationType parseType(String value) {
+        if (value == null) {
+            return null;
+        }
+        try {
+            return DestinationType.valueOf(value.trim().toUpperCase());
+        } catch (IllegalArgumentException exception) {
+            return null;
+        }
     }
 }

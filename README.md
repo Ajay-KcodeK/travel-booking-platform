@@ -51,6 +51,7 @@ The project has two equal goals:
 
 - [IntelliJ IDEA and local development setup](docs/phase-2/01-local-development.md)
 - [First runnable-slice checkpoint](docs/phase-2/02-first-runtime-checkpoint.md)
+- [Automated test strategy](docs/phase-2/03-automated-test-strategy.md)
 
 ## Run the current slice
 
