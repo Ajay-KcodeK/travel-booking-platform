@@ -48,8 +48,8 @@ class CatalogPublicationService {
 
         Instant now = Instant.now(clock);
         UUID versionId = UUID.randomUUID();
-        CatalogVersionEntity version = new CatalogVersionEntity(versionId, snapshot.version(), now);
-        versionRepository.save(version);
+        CatalogVersionEntity version = versionRepository.save(
+                new CatalogVersionEntity(versionId, snapshot.version(), now));
 
         List<DestinationEntity> destinations = snapshot.destinations().stream()
                 .map(source -> toEntity(versionId, source))
