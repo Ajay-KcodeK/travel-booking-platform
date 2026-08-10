@@ -36,3 +36,6 @@ jobs:
 
       - name: Verify application
         run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Build production container
+        run: docker build --tag travel-booking-platform:${{ github.sha }} .

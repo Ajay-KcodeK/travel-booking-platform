@@ -1,5 +1,7 @@
 # Travel Booking Platform
 
+[![Continuous Integration](https://github.com/Ajay-KcodeK/travel-booking-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ajay-KcodeK/travel-booking-platform/actions/workflows/ci.yml)
+
 This repository is a learning-first, production-minded implementation of a hotel search and booking platform.
 
 The project has two equal goals:
@@ -53,6 +55,7 @@ The project has two equal goals:
 - [First runnable-slice checkpoint](docs/phase-2/02-first-runtime-checkpoint.md)
 - [Automated test strategy](docs/phase-2/03-automated-test-strategy.md)
 - [Continuous Integration](docs/phase-2/04-continuous-integration.md)
+- [Production container checkpoint](docs/phase-2/05-production-container.md)
 
 ## Run the current slice
 
@@ -63,6 +66,8 @@ The project has two equal goals:
 5. Open `http://localhost:8080/swagger-ui.html` to explore the generated API documentation.
 
 Stop the dependencies with `docker compose down`. Do not add `-v` unless you deliberately want to delete the local PostgreSQL data volume.
+
+To run the complete application in containers instead of IntelliJ, follow the [production container checkpoint](docs/phase-2/05-production-container.md).
 
 ### Architecture decision records
 
