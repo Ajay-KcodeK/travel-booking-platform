@@ -40,6 +40,17 @@ class CatalogSliceEndToEndTest {
     CatalogSource catalogSource;
 
     @Test
+    void exposesLivenessAndDatabaseBackedReadinessOnTheApplicationPort() throws Exception {
+        mockMvc.perform(get("/livez"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+
+        mockMvc.perform(get("/readyz"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
     void synchronizesSupplierCatalogAndServesTravellerAutocomplete() throws Exception {
         given(catalogSource.fetchDestinationCatalog()).willReturn(new SourceCatalogSnapshot(
                 "synthetic-e2e-v1",

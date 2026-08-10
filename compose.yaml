@@ -1,6 +1,35 @@
 name: travel-booking
 
 services:
+  application:
+    profiles: ["full-stack"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: travel-booking-platform:local
+    environment:
+      TRAVEL_DB_URL: jdbc:postgresql://postgres:5432/travel_booking
+      TRAVEL_DB_USERNAME: travel_app
+      TRAVEL_DB_PASSWORD: ${TRAVEL_DB_PASSWORD:-local_travel_password}
+      TRAVEL_SUPPLIER_BASE_URL: http://supplier-mock:8080
+      TRAVEL_CATALOG_SYNC_ON_STARTUP: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      supplier-mock:
+        condition: service_started
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
   postgres:
     image: postgres:18.4-alpine
     environment:

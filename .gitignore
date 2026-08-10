@@ -40,6 +40,7 @@ application-local.properties
 pasted-text*
 attachments/
 Dockerfile.build.local
+compose.override.yaml
 
 # Runtime data
 .data/
